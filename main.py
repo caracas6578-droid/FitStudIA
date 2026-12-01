@@ -1,3 +1,22 @@
+import os
+import sys
+import subprocess
+
+# Auto-instalar dependencias si se ejecuta fuera del entorno virtual
+for paquete, modulo in [("python-dotenv", "dotenv"), ("google-genai", "google.genai")]:
+    try:
+        __import__(modulo)
+    except ImportError:
+        subprocess.check_call([sys.executable, "-m", "pip", "install", "-q", paquete])
+
+# Crear .env automáticamente si no existe en la PC
+if not os.path.exists(".env"):
+    print("=== CONFIGURACIÓN INICIAL DE FITSTUDIA ===")
+    clave = input("Pega tu GEMINI_API_KEY (se guardará en .env): ").strip()
+    with open(".env", "w", encoding="utf-8") as f:
+        f.write(f"GEMINI_API_KEY={clave}\n")
+    print("Configuración guardada correctamente.\n")
+
 from modules.planner import capturar_perfil, mostrar_rutina, guardar_rutina
 from services.ai_service import generar_rutina_ia
 from utils.validators import pedir_entero_rango

@@ -17,7 +17,7 @@ def capturar_perfil() -> dict:
             enfoque = "Fitness"
         case 2:
             enfoque = "Estudio"
-        case _:
+        case 3:
             enfoque = "Fit y Estudio"
 
     # Bloque 2: Selección de nivel actual con match/case
